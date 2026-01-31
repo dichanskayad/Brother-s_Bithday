@@ -1,0 +1,97 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  font-family: 'Great Vibes', cursive;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff, #e0e0f0, #fdfefe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Контейнер */
+.container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* ✨ Серебряный переливающийся текст */
+h1 {
+  font-size: 64px;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg,#ef1414,#ea931b,#e2f206, #0da419, #50e1d0, #301dd8, #a706af);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Персонаж */
+.character {
+  width: 400px;
+  animation: swing 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes swing {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 🌈 Лёгкая туманная радуга */
+.rainbow {
+  position: absolute;
+  top: -220px;
+  left: 0;
+  width: 100vw;
+  height: 487px;
+  z-index: 1;
+  animation: float 8s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+  100% { transform: translateY(-5px); }
+}
+
+.r { 
+  fill: none; 
+  stroke-linecap: round; 
+  stroke-dasharray: 2000; 
+  stroke-dashoffset: 2000; 
+  opacity:0.7; 
+  filter: blur(2px); 
+  animation: draw 5.5s ease forwards; 
+}
+.r1 { stroke: red; stroke-width: 16; transform: translateY(0px) translateX(1px);}
+.r2 { stroke: orange; stroke-width: 15; transform: translateY(8px) translateX(-1px);}
+.r3 { stroke: yellow; stroke-width: 14; transform: translateY(16px) translateX(1px);}
+.r4 { stroke: green; stroke-width: 13; transform: translateY(24px) translateX(-1px);}
+.r5 { stroke: blue; stroke-width: 12; transform: translateY(32px) translateX(1px);}
+.r6 { stroke: indigo; stroke-width: 11; transform: translateY(40px) translateX(-1px);}
+.r7 { stroke: violet; stroke-width: 10; transform: translateY(48px) translateX(1px); }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ✨ Мелкие блёстки */
+.sparkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fall linear forwards, twinkle 1.5s ease-in-out infinite;
+}
+
+@keyframes fall { from { transform: translateY(-10px); } to { transform: translateY(110vh); } }
+@keyframes twinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
